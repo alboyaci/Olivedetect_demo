@@ -3,10 +3,35 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
 
-# Local Claude Code settings
-.claude/settings.local.json
-
-# Runtime data
+# Runtime data (created by the app)
 data/olivedetect.db
 data/images/
+
+# Model weights live in Azure Blob Storage, never in git
+models/
+*.h5
+*.keras
+*.pth
+*.pt
+*.onnx
+
+# Secrets and local tooling
+.env
+.env.*
+.claude/
+.streamlit/secrets.toml
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/terraform.tfvars
+infra/terraform/.terraform.lock.hcl.bak
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

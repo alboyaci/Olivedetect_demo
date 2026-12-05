@@ -9,7 +9,7 @@ import pandas as pd
 import plotly.express as px
 from PIL import Image
 
-from database import get_orchards, get_inspections, dashboard_stats, IMG_DIR
+from database import get_orchards, get_inspections, IMG_DIR
 from translations import t
 
 st.markdown(f"""
@@ -196,7 +196,8 @@ with tab_compare:
                         f"{t('label_severity')}: {row_b['severity'] or '—'}")
 
         def _risk(pred, is_unc):
-            if is_unc: return 0.5
+            if is_unc:
+                return 0.5
             return 1.0 if "Diseased" in pred else 0.0
 
         delta = (_risk(row_b["prediction"], row_b["is_uncertain"])

@@ -26,7 +26,7 @@ lang_choice = st.sidebar.selectbox(
 )
 st.session_state["lang"] = lang_choice
 
-from translations import t
+from translations import t  # noqa: E402  (needs session lang set first)
 
 st.sidebar.markdown(f"*{t('demo_mode')}*")
 st.sidebar.divider()

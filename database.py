@@ -6,8 +6,10 @@ import os
 import sqlite3
 
 _BASE = os.path.dirname(os.path.abspath(__file__))
-DB_PATH  = os.path.join(_BASE, "data", "olivedetect.db")
-IMG_DIR  = os.path.join(_BASE, "data", "images")
+# Data location is configurable so containers can point it at a writable volume.
+DATA_DIR = os.environ.get("OLIVEDETECT_DATA_DIR", os.path.join(_BASE, "data"))
+DB_PATH  = os.path.join(DATA_DIR, "olivedetect.db")
+IMG_DIR  = os.path.join(DATA_DIR, "images")
 
 
 def _conn():
